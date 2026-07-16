@@ -4,7 +4,6 @@ import numpy as np
 import plotly.express as px
 
 def get_custom_logo(cust_name):
-   
     if not cust_name:
         return None
         
@@ -253,6 +252,7 @@ def fix_sheet_format(val, is_scheme=False):
 
 # Load core tables
 df_current_season = load_sheet_tab("Current Season")
+df_dga_coach_hub  = load_sheet_tab("DGA Coach Hub")  # Added Academy Hub Tab loader
 df_coaches    = load_sheet_tab("Coach_Directory")
 df_top25      = load_sheet_tab("Top_25")
 df_heisman    = load_sheet_tab("Heisman_History")
@@ -385,9 +385,6 @@ def get_conf_logo(conf_name):
         "SUN BELT": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/37.png",
         "AMERICAN": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/151.png",
         "AAC": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/151.png",
-        
-        # Custom hosted league conference example:
-        # "KINETIC CONF": "https://raw.githubusercontent.com/YourUsername/YourRepo/main/logos/kinetic_conf.png"
     }
     
     # Exact Match
@@ -443,8 +440,9 @@ with head_r:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# Define Main Tabs
-tab_dynasty, tab_coach, tab_team, tab_stats, tab_media, tab_standings, tab_bracket = st.tabs([
+# Define Main Tabs with ACADEMY HUB added
+tab_hub, tab_dynasty, tab_coach, tab_team, tab_stats, tab_media, tab_standings, tab_bracket = st.tabs([
+    "ACADEMY HUB",
     "ACADEMY DYNASTY SCORES",
     "COACH PORTAL",
     "TEAM OFFICE",
@@ -453,6 +451,179 @@ tab_dynasty, tab_coach, tab_team, tab_stats, tab_media, tab_standings, tab_brack
     "CONFERENCE STANDINGS", 
     "CFB PLAYOFF BRACKET"
 ])
+
+# ==========================================
+# TAB 0: 🌟 ACADEMY HUB (One-Stop Shop)
+# ==========================================
+with tab_hub:
+    if not df_dga_coach_hub.empty:
+        # Determine coach/user column in Coach Hub
+        hub_user_col = find_col(df_dga_coach_hub, "user") or find_col(df_dga_coach_hub, "coachname")
+        
+        if hub_user_col:
+            hub_options = sorted(list(df_dga_coach_hub[hub_user_col].dropna().unique()))
+            selected_hub_coach = st.selectbox("SELECT ACADEMY MEMBER", options=hub_options, key="hub_coach_sel")
+            
+            # Extract Coach Profile Row
+            hub_profile = df_dga_coach_hub[df_dga_coach_hub[hub_user_col] == selected_hub_coach].iloc[0]
+            
+            hub_team = str(get_val(hub_profile, "team", "TBD"))
+            hub_conf = str(get_val(hub_profile, "conference", "TBD"))
+            hub_coins = get_val(hub_profile, "coinbalance", get_val(hub_profile, "coins", 0)) 
+            if hub_coins == "": hub_coins = 0
+            
+            logo_url = get_team_logo(hub_team)
+            conf_url = get_conf_logo(hub_conf)
+            avatar_url = get_avatar(selected_hub_coach)
+            
+            # --- TOP RIGHT COIN BALANCE HEADER ---
+            col_l, col_r = st.columns([3, 1])
+            with col_l:
+                st.markdown(f"""
+                <div style='display:flex; align-items:center; gap:20px; padding:10px 0;'>
+                    <img src="{avatar_url}" width="90" style="border-radius:50%; border:3px solid #ef4444; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);">
+                    <div>
+                        <h2 style='margin:0; font-weight:800; color:white; font-size:36px;'>{str(selected_hub_coach).upper()}</h2>
+                        <div style='display:flex; align-items:center; gap:10px; margin-top:5px;'>
+                            <span style='background-color:#1c2430; padding:6px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); font-size:15px; font-weight:bold; color:white; display:flex; align-items:center;'><img src='{logo_url}' width='22' style='margin-right:8px;'>{hub_team}</span>
+                            <span style='background-color:#1c2430; padding:6px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); font-size:15px; font-weight:bold; color:white; display:flex; align-items:center;'><img src='{conf_url}' width='22' style='margin-right:8px;'>{hub_conf}</span>
+                        </div>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+                
+            with col_r:
+                st.markdown(f"""
+                <div style='background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 1)); border:1px solid rgba(255,255,255,0.1); border-left:4px solid #f59e0b; border-radius:10px; text-align:right; padding:15px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);'>
+                    <p style='margin:0; font-size:12px; color:#f59e0b; font-weight:800; text-transform:uppercase; letter-spacing:1px;'>Economy Balance</p>
+                    <p style='margin:0; font-size:38px; font-family:"Oswald", sans-serif; font-weight:700; color:white;'>🪙 {hub_coins}</p>
+                </div>
+                """, unsafe_allow_html=True)
+                
+            st.markdown("<hr style='border-color:#2d3748; margin:25px 0;'>", unsafe_allow_html=True)
+            
+            # --- GET DATA FOR THE ONE STOP SHOP ---
+            # 1. Match to Coach Directory
+            hub_coach_year = df_coaches[df_coaches[find_col(df_coaches, "year")] == selected_year] if not df_coaches.empty and find_col(df_coaches, "year") else df_coaches
+            c_col = find_col(hub_coach_year, "coach_name")
+            t_col = find_col(hub_coach_year, "team")
+            
+            coach_dir_data = None
+            if not hub_coach_year.empty:
+                if c_col:
+                    match = hub_coach_year[hub_coach_year[c_col] == selected_hub_coach]
+                    if not match.empty:
+                        coach_dir_data = match.iloc[0]
+                if coach_dir_data is None and t_col:
+                    match = hub_coach_year[hub_coach_year[t_col] == hub_team]
+                    if not match.empty:
+                        coach_dir_data = match.iloc[0]
+
+            # 2. Match to Conference Standings
+            s_year_col = find_col(df_standings, "year")
+            s_team_col = find_col(df_standings, "team")
+            stand_match = pd.DataFrame()
+            if not df_standings.empty and s_team_col:
+                yr_stand = df_standings[df_standings[s_year_col] == selected_year] if s_year_col else df_standings
+                stand_match = yr_stand[yr_stand[s_team_col].astype(str).str.upper().str.strip() == hub_team.upper().strip()]
+            
+            # 3. Match to Team Stats
+            ts_team_col = find_col(df_team_stats, "teamName") or find_col(df_team_stats, "team")
+            ts_year_col = find_col(df_team_stats, "seasonIndex") or find_col(df_team_stats, "year")
+            ts_match = pd.DataFrame()
+            if not df_team_stats.empty and ts_team_col:
+                yr_ts = df_team_stats[df_team_stats[ts_year_col] == selected_year] if ts_year_col else df_team_stats
+                ts_match = yr_ts[yr_ts[ts_team_col].astype(str).str.upper().str.strip() == hub_team.upper().strip()]
+
+            # --- DISPLAY GRID ---
+            c1, c2, c3 = st.columns(3)
+            
+            with c1:
+                st.markdown("#### 👔 Career Snapshot")
+                if coach_dir_data is not None:
+                    c_wins = get_val(coach_dir_data, 'career_wins', 0)
+                    c_losses = get_val(coach_dir_data, 'career_losses', 0)
+                    prestige = get_val(coach_dir_data, 'prestige', 'N/A')
+                    nc = get_val(coach_dir_data, 'nc', 0)
+                    st.markdown(f"""
+                    <div class='sports-card'>
+                        <table style='width:100%; font-size:15px;'>
+                            <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Career Record</td><td style='text-align:right; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.05);'>{c_wins}-{c_losses}</td></tr>
+                            <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Coach Prestige</td><td style='text-align:right; font-weight:bold; color:#34d399; border-bottom:1px solid rgba(255,255,255,0.05);'>{prestige}</td></tr>
+                            <tr><td style='color:#94a3b8; padding:6px 0;'>National Titles</td><td style='text-align:right; font-weight:bold;'>{nc}</td></tr>
+                        </table>
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.info("No Coach Directory data synced yet.")
+                    
+            with c2:
+                st.markdown("#### 📊 Season Standings")
+                if not stand_match.empty:
+                    s_row = stand_match.iloc[0]
+                    rank = get_val(s_row, 'rank', 'N/A')
+                    ow = get_val(s_row, 'overall_wins', 0)
+                    ol = get_val(s_row, 'overall_losses', 0)
+                    cw = get_val(s_row, 'conf_wins', 0)
+                    cl = get_val(s_row, 'conf_losses', 0)
+                    st.markdown(f"""
+                    <div class='sports-card' style='border-left-color:#10b981;'>
+                        <table style='width:100%; font-size:15px;'>
+                            <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Conference Rank</td><td style='text-align:right; font-weight:bold; color:#ef4444; border-bottom:1px solid rgba(255,255,255,0.05);'>#{rank}</td></tr>
+                            <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Overall Record</td><td style='text-align:right; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.05);'>{ow}-{ol}</td></tr>
+                            <tr><td style='color:#94a3b8; padding:6px 0;'>Conference Record</td><td style='text-align:right; font-weight:bold;'>{cw}-{cl}</td></tr>
+                        </table>
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.info("No Standings found for this program.")
+                    
+            with c3:
+                st.markdown("#### 🏈 Team Stats")
+                if not ts_match.empty:
+                    ts_row = ts_match.iloc[0]
+                    st.markdown(f"""
+                    <div class='sports-card' style='border-left-color:#3b82f6;'>
+                         <table style='width:100%; font-size:15px;'>
+                            <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Points Per Game</td><td style='text-align:right; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.05);'>{get_val(ts_row, 'ppg', 'N/A')}</td></tr>
+                            <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Opponent PPG</td><td style='text-align:right; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.05);'>{get_val(ts_row, 'opp ppg', 'N/A')}</td></tr>
+                            <tr><td style='color:#94a3b8; padding:6px 0;'>Offensive YPG</td><td style='text-align:right; font-weight:bold;'>{get_val(ts_row, 'off ypg', 'N/A')}</td></tr>
+                        </table>
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.info("No Team Stats logged for this season.")
+            
+            # --- PLAYER STATS DIRECTORIES ---
+            st.markdown("<br>#### ⭐ Program Player Stats", unsafe_allow_html=True)
+            hub_stat_tab1, hub_stat_tab2, hub_stat_tab3, hub_stat_tab4 = st.tabs(["Passing", "Rushing", "Receiving", "Defense"])
+            
+            def render_hub_player_stats(df_stat, p_tab, team_search, sort_metric):
+                if not df_stat.empty:
+                    p_team_col = find_col(df_stat, "team")
+                    p_year_col = find_col(df_stat, "year")
+                    if p_team_col:
+                        yr_p_df = df_stat[df_stat[p_year_col] == selected_year] if p_year_col else df_stat
+                        target_df = yr_p_df[yr_p_df[p_team_col].astype(str).str.upper().str.strip() == team_search.upper().strip()]
+                        
+                        s_col = find_col(target_df, sort_metric)
+                        if s_col: target_df = target_df.sort_values(by=s_col, ascending=False)
+                        
+                        if not target_df.empty:
+                            p_tab.dataframe(target_df.drop(columns=[p_year_col], errors='ignore'), use_container_width=True, hide_index=True)
+                            return
+                p_tab.info(f"No player stats found for {team_search}.")
+                
+            render_hub_player_stats(df_pass, hub_stat_tab1, hub_team, "yards")
+            render_hub_player_stats(df_rush, hub_stat_tab2, hub_team, "yards")
+            render_hub_player_stats(df_rec, hub_stat_tab3, hub_team, "yards")
+            render_hub_player_stats(df_def, hub_stat_tab4, hub_team, "tak")
+
+        else:
+            st.warning("Could not identify the User/Coach column in the DGA Coach Hub sheet.")
+    else:
+        st.info("The DGA Coach Hub sheet appears to be empty or was not loaded properly.")
+
 
 # ==========================================
 # TAB 1: 🏠 THE CLIMB DYNASTY SCORE LEADERBOARD
