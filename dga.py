@@ -521,7 +521,7 @@ with tab_hub:
                     st.markdown(f"""
                     <div style='background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 1)); border:1px solid rgba(255,255,255,0.1); border-left:4px solid #f59e0b; border-radius:10px; text-align:right; padding:15px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);'>
                         <p style='margin:0; font-size:12px; color:#f59e0b; font-weight:800; text-transform:uppercase; letter-spacing:1px;'>Economy Balance</p>
-                        <p style='margin:0; font-size:38px; font-family:"Oswald", sans-serif; font-weight:700; color:white;'>🪙 {hub_coins}</p>
+                        <p style='margin:0; font-size:38px; font-family:"Oswald", sans-serif; font-weight:700; color:white;'> {hub_coins}</p>
                     </div>
                     """, unsafe_allow_html=True)
                     
@@ -620,7 +620,7 @@ with tab_hub:
                         st.info("No Team Stats logged for this season.")
                 
                 # --- PLAYER STATS DIRECTORIES ---
-                st.markdown("<br>#### Player Stats", unsafe_allow_html=True)
+                st.markdown("#### Player Stats", unsafe_allow_html=True)
                 hub_stat_tab1, hub_stat_tab2, hub_stat_tab3, hub_stat_tab4 = st.tabs(["Passing", "Rushing", "Receiving", "Defense"])
                 
                 def render_hub_player_stats(df_stat, p_tab, team_search, sort_metric):
