@@ -564,7 +564,7 @@ with tab_hub:
                 c1, c2, c3 = st.columns(3)
                 
                 with c1:
-                    st.markdown("#### 👔 Career Snapshot")
+                    st.markdown("#### Career Snapshot")
                     if coach_dir_data is not None:
                         c_wins = get_val(coach_dir_data, 'career_wins', 0)
                         c_losses = get_val(coach_dir_data, 'career_losses', 0)
@@ -583,7 +583,7 @@ with tab_hub:
                         st.info("No Coach Directory data synced yet.")
                         
                 with c2:
-                    st.markdown("#### 📊 Season Standings")
+                    st.markdown("#### Conference Standings")
                     if not stand_match.empty:
                         s_row = stand_match.iloc[0]
                         rank = get_val(s_row, 'rank', 'N/A')
@@ -604,7 +604,7 @@ with tab_hub:
                         st.info("No Standings found for this program.")
                         
                 with c3:
-                    st.markdown("#### 🏈 Team Stats")
+                    st.markdown("#### Team Stats")
                     if not ts_match.empty:
                         ts_row = ts_match.iloc[0]
                         st.markdown(f"""
@@ -620,7 +620,7 @@ with tab_hub:
                         st.info("No Team Stats logged for this season.")
                 
                 # --- PLAYER STATS DIRECTORIES ---
-                st.markdown("<br>#### ⭐ Program Player Stats", unsafe_allow_html=True)
+                st.markdown("<br>#### Player Stats", unsafe_allow_html=True)
                 hub_stat_tab1, hub_stat_tab2, hub_stat_tab3, hub_stat_tab4 = st.tabs(["Passing", "Rushing", "Receiving", "Defense"])
                 
                 def render_hub_player_stats(df_stat, p_tab, team_search, sort_metric):
