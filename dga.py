@@ -350,7 +350,7 @@ def get_team_logo(team_name):
         # CONFERENCE USA (12 - CFB 27 additions included)
         "FIU": "2229", "JACKSONVILLE STATE": "2334", "LIBERTY": "2335", "LOUISIANA TECH": "2348", 
         "MIDDLE TENNESSEE": "2393", "MTSU": "2393", "NEW MEXICO STATE": "166", "SAM HOUSTON": "2411", 
-        "UTEP": "2638", "WESTERN KENTUCKY": "98", "WKU": "98", "KENNESAW STATE": "2558", "KENNESAW STATE OWLS": "2558", 
+        "UTEP": "2638", "WESTERN KENTUCKY": "98", "WKU": "98", "KENNESAW STATE": "338", "KENNESAW STATE OWLS": "338", 
         "DELAWARE": "48", "MISSOURI STATE": "2428",
         
         # INDEPENDENTS & FCS JUMP UPS (4)
