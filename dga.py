@@ -224,12 +224,26 @@ def find_col(df, target_name):
     return None
 
 def get_val(row, target_name, default=""):
-    col = find_col(pd.DataFrame([row]), target_name)
-    if col and col in row:
-        val = row[col]
-        if pd.isna(val): return default
-        if isinstance(val, (float, np.float64)) and val.is_integer(): return int(val)
-        return val
+    try:
+        col = find_col(pd.DataFrame([row]), target_name)
+        
+        if col is not None:
+            if hasattr(row, "get"):
+                val = row.get(col, default)
+            else:
+                val = row[col]
+          
+            if pd.isna(val): 
+                return default
+
+            if isinstance(val, (float, np.float64)) and val.is_integer(): 
+                return int(val)
+                
+            return val
+            
+    except Exception:
+        pass
+        
     return default
 
 def fix_sheet_format(val, is_scheme=False):
