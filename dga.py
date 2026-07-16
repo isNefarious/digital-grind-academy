@@ -12,8 +12,7 @@ def get_custom_logo(cust_name):
     github_base = "https://raw.githubusercontent.com/isNefarious/rsg-dynasty-hub/refs/heads/main"
     
     custom_map = {
-        "RSG LOGO": f"{github_base}/GitHub%20Logos/a30ca7d1-5947-4437-ac96-52d6542a0833_removalai_preview.png",
-        "THE CLIMB": f"{github_base}/GitHub%20Logos/00259288-e703-4ded-b79f-1d89ab2c723c_removalai_preview.png",
+        "DGA LOGO": f"{github_base}/GitHub%20Logos/Academy.png",
         "HEISMAN": f"{github_base}/GitHub%20Logos/a77b14b9-d25b-4a84-969a-319534f2a528_removalai_preview.png",
         "CFB PLAYOFF": f"{github_base}/GitHub%20Logos/2bbac82c-a1c8-465e-85eb-7cbbd8c52535_removalai_preview.png",
         "CFB GAMEDAY": f"{github_base}/GitHub%20Logos/4d499754-2d5a-4fc3-a1a6-eb3135236e44_removalai_preview.png",
@@ -28,93 +27,168 @@ def get_custom_logo(cust_name):
 # ==========================================
 # 1. APP INITIALIZATION & THEME INJECTION
 # ==========================================
-rsg_logo = get_custom_logo("RSG LOGO")
+dga_logo = get_custom_logo("DGA LOGO")
 
 st.set_page_config(
-    page_title="RSG Dynasty Hub",
-    page_icon=rsg_logo,
+    page_title="Digital Grind Academy",
+    page_icon=dga_logo,
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
 st.markdown("""
     <style>
+        /* Import Modern Sports Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@500;700&display=swap');
+
+        /* Global App Styling */
         .stApp {
-            background: linear-gradient(135deg, #0b0f14 0%, #111827 100%);
-            color: #f1f3f5;
-            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: radial-gradient(circle at top right, #1e293b 0%, #020617 100%);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
         }
+        
+        /* Force impact fonts on headers */
+        h1, h2, h3, h4, h5 {
+            font-family: 'Oswald', sans-serif !important;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        /* Modern Glassmorphism Sports Cards */
         .sports-card {
-            background-color: #141a22;
-            border-left: 4px solid #991b1b;
-            padding: 16px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ef4444; /* Vibrant Red Accent */
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+        
+        .sports-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(239, 68, 68, 0.15); /* Red Glow */
+        }
+
+        /* Stat Boxes */
         .stat-box {
-            background-color: #1c2430;
-            padding: 12px;
-            border-radius: 4px;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95));
+            padding: 16px;
+            border-radius: 10px;
             text-align: center;
-            border: 1px solid #2d3748;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
         }
+        
         .stat-val {
-            font-size: 22px;
-            font-weight: 800;
-            color: #f3f4f6;
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
             margin: 0;
+            /* Vibrant Gradient Text */
+            background: -webkit-linear-gradient(45deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
+        
         .stat-lbl {
             font-size: 11px;
-            color: #9ca3af;
+            color: #94a3b8;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin: 4px 0 0 0;
+            font-weight: 600;
         }
+
+        /* Bracket Cards */
         .bracket-card {
-            background-color: #141a22;
-            border-top: 3px solid #374151;
-            padding: 12px;
-            border-radius: 6px;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+            border-top: 3px solid #3b82f6; /* Electric Blue Accent */
+            padding: 14px;
+            border-radius: 8px;
             margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
-        .winner-text { color: #34d399 !important; font-weight: bold; }
-        .ranking-badge { font-size: 22px; font-weight: 800; color: #ef4444; text-align: center; }
-         
+        
+        .winner-text { color: #10b981 !important; font-weight: 800; }
+        
+        .ranking-badge { 
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px; 
+            font-weight: 700; 
+            color: #ef4444; 
+            text-align: center; 
+        }
+
+        /* Sleek Tables */
         .clean-table {
             width: 100%;
-            border-collapse: collapse;
-            background-color: #141a22;
-            border-radius: 8px;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 12px;
             overflow: hidden;
             margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
         }
+        
         .clean-table th {
-            background-color: #991b1b;
+            background: linear-gradient(90deg, #7f1d1d, #991b1b);
             color: white;
-            padding: 12px;
-            font-weight: bold;
+            padding: 14px 12px;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
             text-align: left;
             text-transform: uppercase;
-            font-size: 12px;
-        }
-        .clean-table td {
-            padding: 12px;
-            border-bottom: 1px solid #242f3d;
             font-size: 14px;
         }
-         
-        .stTabs [data-baseweb="tab-list"] { gap: 8px; background-color: #141a22; padding: 8px; border-radius: 6px; flex-wrap: wrap;}
-        .stTabs [data-baseweb="tab"] { height: 38px; background-color: #0b0f14; border-radius: 4px; color: #9ca3af; padding: 0px 18px; }
-        .stTabs [aria-selected="true"] { background-color: #991b1b !important; color: white !important; font-weight: bold; }
+        
+        .clean-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+        
+        .clean-table tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Modernized Tabs */
+        .stTabs [data-baseweb="tab-list"] { 
+            gap: 8px; 
+            background-color: rgba(15, 23, 42, 0.8); 
+            padding: 8px; 
+            border-radius: 10px; 
+            flex-wrap: wrap;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .stTabs [data-baseweb="tab"] { 
+            height: 40px; 
+            background-color: transparent; 
+            border-radius: 6px; 
+            color: #94a3b8; 
+            padding: 0px 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .stTabs [aria-selected="true"] { 
+            background: linear-gradient(90deg, #ef4444, #dc2626) !important; 
+            color: white !important; 
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
     </style>
 """, unsafe_allow_html=True)
 
 # ==========================================
 # 2. FLEXIBLE DATA IMPORT ENGINE
 # ==========================================
-SPREADSHEET_ID = "1d__Qek_UlinsGoGlv3Wvpe9iviidOWCnlxH0syi4HzY" 
+SPREADSHEET_ID = "13ySEpsV3tSCDdhV1kstl-sZkIsRWEfTz25p0jd2ertI/edit?gid=278458241#gid=278458241" 
 
 @st.cache_data(ttl=10)
 def load_sheet_tab(sheet_name):
@@ -344,23 +418,23 @@ all_years = sorted(list(years_found), reverse=True) if years_found else [2026]
 
 head_l, head_r = st.columns([8, 4])
 # 1. Fetch the logo URL first (make sure this is called after your function is defined)
-rsg_logo_url = get_custom_logo("RSG LOGO")
+dga_logo_url = get_custom_logo("DGA LOGO")
 
 # 2. Render it inside your column
 with head_l:
-    if rsg_logo_url:
+    if dga_logo_url:
         st.markdown(f"""
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 15px;">
-                <img src="{rsg_logo_url}" width="200" style="object-fit: contain;">
+                <img src="{dga_logo_url}" width="200" style="object-fit: contain;">
                 <h1 style='margin: 0; font-weight: 800; letter-spacing: -1px; font-size: 42px; line-height: 1.1;'>
-                    THE CLIMB HUB
+                    DIGITAL GRIDIRON ACADEMY
                 </h1>
             </div>
         """, unsafe_allow_html=True)
     else:  
-           st.markdown("""
+         st.markdown("""
             <h1 style='margin-bottom:0; font-weight:800; letter-spacing:-1px; font-size:38px; text-align: center;'>
-                THE CLIMB HUB
+                DIGITAL GRIDIRON ACADEMY
             </h1>
         """, unsafe_allow_html=True)
 
@@ -371,7 +445,7 @@ st.markdown("<br>", unsafe_allow_html=True)
 
 # Define Main Tabs
 tab_dynasty, tab_coach, tab_team, tab_stats, tab_media, tab_standings, tab_bracket = st.tabs([
-    "THE CLIMB DYNASTY SCORES",
+    "ACADEMY DYNASTY SCORES",
     "COACH PORTAL",
     "TEAM OFFICE",
     "LEAGUE STATS",
