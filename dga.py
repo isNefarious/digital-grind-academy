@@ -9,16 +9,16 @@ def get_custom_logo(cust_name):
         return None
         
     cust_clean = str(cust_name).strip().upper()
-    github_base = "https://raw.githubusercontent.com/isNefarious/rsg-dynasty-hub/refs/heads/main"
+    github_base = "https://raw.githubusercontent.com/isNefarious/digital-grind-academy/main/DGA%20CFB%20Logos"
     
     custom_map = {
-        "DGA LOGO": f"{github_base}/GitHub%20Logos/Academy.png",
-        "HEISMAN": f"{github_base}/GitHub%20Logos/a77b14b9-d25b-4a84-969a-319534f2a528_removalai_preview.png",
-        "CFB PLAYOFF": f"{github_base}/GitHub%20Logos/2bbac82c-a1c8-465e-85eb-7cbbd8c52535_removalai_preview.png",
-        "CFB GAMEDAY": f"{github_base}/GitHub%20Logos/4d499754-2d5a-4fc3-a1a6-eb3135236e44_removalai_preview.png",
-        "TOP 25": f"{github_base}/GitHub%20Logos/96e6e54f-e331-43d5-8463-c1d794fd2604_removalai_preview.png",
-        "CFB LOGO": f"{github_base}/GitHub%20Logos/afe183fd-aa15-40fc-a1be-edfe41ecd483_removalai_preview.png",
-        "EA CFB": f"{github_base}/GitHub%20Logos/c1743886-865f-400a-bf8b-75cdaae0df9f_removalai_preview.png",
+        "DGA LOGO": f"{github_base}/Academy.png",
+        "HEISMAN": f"{github_base}/a77b14b9-d25b-4a84-969a-319534f2a528_removalai_preview.png",
+        "CFB PLAYOFF": f"{github_base}/2bbac82c-a1c8-465e-85eb-7cbbd8c52535_removalai_preview.png",
+        "CFB GAMEDAY": f"{github_base}/4d499754-2d5a-4fc3-a1a6-eb3135236e44_removalai_preview.png",
+        "TOP 25": f"{github_base}/96e6e54f-e331-43d5-8463-c1d794fd2604_removalai_preview.png",
+        "CFB LOGO": f"{github_base}/afe183fd-aa15-40fc-a1be-edfe41ecd483_removalai_preview.png",
+        "EA CFB": f"{github_base}/c1743886-865f-400a-bf8b-75cdaae0df9f_removalai_preview.png",
     }
     
     return custom_map.get(cust_clean, None)
