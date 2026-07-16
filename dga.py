@@ -395,7 +395,7 @@ def get_conf_logo(conf_name):
         "CUSA": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/12.png",
         "C-USA": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/12.png",
         "MAC": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/15.png",
-        "Moutain West": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/17.png",
+        "Mountain West": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/17.png",
         "MWC": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/17.png",
         "SUN BELT": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/37.png",
         "AMERICAN": "https://a.espncdn.com/i/teamlogos/ncaa_conf/500/151.png",
