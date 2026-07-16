@@ -187,7 +187,7 @@ st.markdown("""
 # ==========================================
 # 2. FLEXIBLE DATA IMPORT ENGINE
 # ==========================================
-SPREADSHEET_ID = "13ySEpsV3tSCDdhV1kstl-sZkIsRWEfTz25p0jd2ertI/edit?usp=sharing" 
+SPREADSHEET_ID = "13ySEpsV3tSCDdhV1kstl-sZkIsRWEfTz25p0jd2ertI" 
 
 @st.cache_data(ttl=10)
 def load_sheet_tab(sheet_name):
