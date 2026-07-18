@@ -1351,11 +1351,23 @@ with tab_bracket:
         """, unsafe_allow_html=True)
         
     if not df_bracket.empty:
-        year_bracket = df_bracket[df_bracket[find_col(df_bracket, "year")] == selected_year]
+        # Safely find the 'year' column
+        year_col = find_col(df_bracket, "year")
+        
+        # Check if column was successfully found in the dataframe
+        if year_col and year_col in df_bracket.columns:
+            year_bracket = df_bracket[df_bracket[year_col] == selected_year]
+        else:
+            year_bracket = pd.DataFrame() # Fallback to empty if column is missing
         
         if not year_bracket.empty:
             def get_game_data(round_name, index):
-                matches = year_bracket[year_bracket[find_col(year_bracket, "round")] == round_name]
+                # Safely find the 'round' column as well
+                round_col = find_col(year_bracket, "round")
+                if not round_col or round_col not in year_bracket.columns:
+                    return None
+                    
+                matches = year_bracket[year_bracket[round_col] == round_name]
                 if len(matches) > index:
                     return matches.iloc[index]
                 return None
