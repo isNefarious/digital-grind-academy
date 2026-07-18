@@ -1351,8 +1351,6 @@ with tab_bracket:
         """, unsafe_allow_html=True)
         
     if not df_bracket.empty:
-        st.write("Columns in df_bracket:", df_bracket.columns.tolist())
-        st.write("Result of find_col('year'):", find_col(df_bracket, "year"))
         year_bracket = df_bracket[df_bracket[find_col(df_bracket, "year")] == selected_year]
         
         if not year_bracket.empty:
