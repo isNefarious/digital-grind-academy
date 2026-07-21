@@ -614,6 +614,7 @@ with tab_hub:
                                 <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Points Per Game</td><td style='text-align:right; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.05);'>{get_val(ts_row, 'ppg', 'N/A')}</td></tr>
                                 <tr><td style='color:#94a3b8; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);'>Opponent PPG</td><td style='text-align:right; font-weight:bold; border-bottom:1px solid rgba(255,255,255,0.05);'>{get_val(ts_row, 'opp ppg', 'N/A')}</td></tr>
                                 <tr><td style='color:#94a3b8; padding:6px 0;'>Offensive YPG</td><td style='text-align:right; font-weight:bold;'>{get_val(ts_row, 'off ypg', 'N/A')}</td></tr>
+                                <tr><td style='color:#94a3b8; padding:6px 0;'>Defensive YPG</td><td style='text-align:right; font-weight:bold;'>{get_val(ts_row, 'def ypg', 'N/A')}</td></tr>
                             </table>
                         </div>
                         """, unsafe_allow_html=True)
